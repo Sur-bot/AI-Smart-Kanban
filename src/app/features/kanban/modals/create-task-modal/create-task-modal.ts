@@ -8,7 +8,7 @@ import {
   inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormsModule, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { TaskStore } from '@core/state/task.store';
 import { AuthService } from '@core/auth/auth.service';
@@ -54,13 +54,21 @@ export class CreateTaskModalComponent implements OnInit {
     const defaultDueDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7, 19, 0, 0).toISOString();
 
     this.form = this.fb.group({
-      title: ['', [Validators.required, Validators.maxLength(500)]],
+      title: ['', [Validators.required, CreateTaskModalComponent.noWhitespaceValidator, Validators.maxLength(500)]],
       description: [''],
       assigneeId: [this.assigneeId],
       dueDate: [defaultDueDate],
       projectId: [this.taskStore.currentProjectId() || null],
       priority: ['none'],
     });
+  }
+
+  static noWhitespaceValidator(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+    if (typeof value === 'string' && value.trim().length === 0) {
+      return { whitespace: true };
+    }
+    return null;
   }
 
   private initAssignee(): void {
