@@ -1,37 +1,13 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import {
-  ChatFeatureComponent,
-  TaskChatFeatureComponent,
-  CopilotFeatureComponent,
-  CollabFeatureComponent,
-  ChannelFeatureComponent,
-  OpenChannelFeatureComponent,
-  NotificationsFeatureComponent,
-  TelephonyFeatureComponent,
-  AppsFeatureComponent,
-  SettingsFeatureComponent
-} from '@features/right-bar-features';
+import { CopilotFeatureComponent } from '@features/right-bar-features';
 import { RIGHT_BAR_FEATURES, RightBarFeature } from '@core/config/right-bar.config';
 
 @Component({
   selector: 'app-right-bar-popup',
   standalone: true,
-  imports: [
-    CommonModule, 
-    MatIconModule,
-    ChatFeatureComponent,
-    TaskChatFeatureComponent,
-    CopilotFeatureComponent,
-    CollabFeatureComponent,
-    ChannelFeatureComponent,
-    OpenChannelFeatureComponent,
-    NotificationsFeatureComponent,
-    TelephonyFeatureComponent,
-    AppsFeatureComponent,
-    SettingsFeatureComponent
-  ],
+  imports: [CommonModule, MatIconModule, CopilotFeatureComponent],
   templateUrl: './right-bar-popup.html',
   styleUrls: ['./right-bar-popup.scss']
 })
@@ -44,21 +20,25 @@ export class RightBarPopupComponent {
 
   menuItems: RightBarFeature[] = RIGHT_BAR_FEATURES;
 
-  getFeatureName() {
-    return this.menuItems.find(m => m.id === this.activeFeature)?.label || 'Trò chuyện';
+  getFeatureName(): string {
+    return this.menuItems.find(m => m.id === this.activeFeature)?.label || 'AI CoPilot';
   }
 
-  onOverlayClick(event: MouseEvent) {
-    if ((event.target as HTMLElement).classList.contains('overlay-bg') || (event.target as HTMLElement).classList.contains('backdrop-blur-md')) {
+  onOverlayClick(event: MouseEvent): void {
+    if (
+      (event.target as HTMLElement).classList.contains('popup-overlay') ||
+      (event.target as HTMLElement).classList.contains('overlay-bg') ||
+      (event.target as HTMLElement).classList.contains('backdrop-blur-md')
+    ) {
       this.triggerClose();
     }
   }
 
-  triggerClose() {
+  triggerClose(): void {
     if (this.isClosing) return;
     this.isClosing = true;
     setTimeout(() => {
       this.close.emit();
-    }, 350); // Đợi CSS animation hoàn tất
+    }, 350);
   }
 }

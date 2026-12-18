@@ -1,28 +1,24 @@
-<div class="right-bar-container">
-  <!-- Top section -->
-  <div class="icon-group">
-    @for (item of topIcons; track item.icon) {
-      <app-right-bar-icon-button 
-        [icon]="item.icon || ''" 
+<aside class="right-bar-container" aria-label="Thanh công cụ trợ lý AI">
+  <nav class="icon-group" aria-label="Tính năng chính">
+    @for (item of topIcons; track item.id) {
+      <app-right-bar-icon-button
+        [icon]="item.icon || ''"
         [tooltip]="item.tooltip || ''"
         (onClick)="onFeatureClick(item.id)">
       </app-right-bar-icon-button>
     }
-  </div>
+  </nav>
 
-  <!-- Horizontal Divider -->
-  <div class="divider"></div>
-
-  <!-- Bottom section -->
-  <div class="icon-group">
-    @for (item of bottomIcons; track item.icon) {
-      <app-right-bar-icon-button 
-        [icon]="item.icon || ''" 
-        [tooltip]="item.tooltip || ''"
-        (onClick)="onFeatureClick(item.id)">
-      </app-right-bar-icon-button>
-    }
-  </div>
-</div>
-
-
+  @if (bottomIcons.length > 0) {
+    <hr class="divider border-0" />
+    <nav class="icon-group" aria-label="Tiện ích phụ">
+      @for (item of bottomIcons; track item.id) {
+        <app-right-bar-icon-button
+          [icon]="item.icon || ''"
+          [tooltip]="item.tooltip || ''"
+          (onClick)="onFeatureClick(item.id)">
+        </app-right-bar-icon-button>
+      }
+    </nav>
+  }
+</aside>

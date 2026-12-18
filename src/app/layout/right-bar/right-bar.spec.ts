@@ -22,14 +22,15 @@ describe('RightBarComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should filter top and bottom icons', () => {
-    expect(component.topIcons.length).toBeGreaterThanOrEqual(0);
-    expect(component.bottomIcons.length).toBeGreaterThanOrEqual(0);
+  it('should expose only active CoPilot feature in Portfolio v1.0', () => {
+    expect(component.topIcons.length).toBe(1);
+    expect(component.topIcons[0].id).toBe('copilot');
+    expect(component.bottomIcons.length).toBe(0);
   });
 
   it('should emit openFeature on icon click', () => {
     const emitSpy = vi.spyOn(component.openFeature, 'emit');
-    component.onFeatureClick('chat');
-    expect(emitSpy).toHaveBeenCalledWith('chat');
+    component.onFeatureClick('copilot');
+    expect(emitSpy).toHaveBeenCalledWith('copilot');
   });
 });
