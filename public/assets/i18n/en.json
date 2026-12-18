@@ -150,6 +150,12 @@
     "HOME": "Home",
     "TASKS": "Tasks",
     "PROJECTS": "Projects",
+    "TASKS_PROJECTS": "Tasks & Projects",
+    "COLLABORATION": "Collaboration",
+    "MANAGE_MEMBERS": "Manage Members",
+    "COPILOT": "AI CoPilot",
+    "EXPAND_MENU": "Expand menu",
+    "TOGGLE_MENU": "Collapse / Expand",
     "COLLAPSE_ALL": "Collapse all",
     "EXPAND_ALL": "Expand all"
   },

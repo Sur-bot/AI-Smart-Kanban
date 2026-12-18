@@ -310,6 +310,12 @@
     "HOME": "Trang chủ",
     "TASKS": "Tác vụ",
     "PROJECTS": "Dự án",
+    "TASKS_PROJECTS": "Tác vụ và Dự án",
+    "COLLABORATION": "Hợp tác",
+    "MANAGE_MEMBERS": "Quản lý thành viên",
+    "COPILOT": "AI CoPilot",
+    "EXPAND_MENU": "Mở rộng menu",
+    "TOGGLE_MENU": "Thu gọn / Mở rộng",
     "COLLAPSE_ALL": "Thu gọn tất cả",
     "EXPAND_ALL": "Mở rộng tất cả"
   },

@@ -1,9 +1,11 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MenuItem } from '@core/config/menu.config';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PermissionService } from '@core/services/permission.service';
+import { RightBarService } from '@core/services/right-bar.service';
 import { TaskStore } from '@core/state/task.store';
 import { MatDialog } from '@angular/material/dialog';
 import { MemberManagementModalComponent } from '@features/kanban/modals/member-management-modal/member-management-modal';
@@ -13,62 +15,64 @@ import { MemberManagementModalComponent } from '@features/kanban/modals/member-m
   templateUrl: './collaboration.html',
   styleUrls: ['./collaboration.scss'],
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterLink,
-    RouterLinkActive,
-    MatIconModule
-  ],
+  imports: [CommonModule, RouterLink, RouterLinkActive, MatIconModule, TranslatePipe],
 })
 export class CollaborationComponent {
-  /** Danh sách các mục con của Hợp tác */
   @Input() children: MenuItem[] = [];
-
-  /** Trạng thái mở rộng submenu */
   @Input() isExpanded = true;
-
-  /** Trạng thái đang hiển thị các mục con */
   @Input() isOpen = true;
 
   readonly permissionService = inject(PermissionService);
   readonly taskStore = inject(TaskStore);
-  private dialog = inject(MatDialog);
+  private readonly rightBarService = inject(RightBarService);
+  private readonly dialog = inject(MatDialog);
 
-  /** Kiểm tra mục con có được phép hiển thị không */
+  readonly noticeMessage = signal<string | null>(null);
+  private noticeTimer: ReturnType<typeof setTimeout> | null = null;
+
   canShowChild(child: MenuItem): boolean {
     if (!child.requiredPermission) {
       return true;
     }
-    // Cần có dự án đang hoạt động và người dùng có quyền tương ứng
     if (!this.taskStore.currentProjectId()) {
       return false;
     }
     return this.permissionService.can(child.requiredPermission);
   }
 
-  onChildClick(child: MenuItem, event: Event) {
-    console.log('[Collaboration] onChildClick', child.id, child.action);
+  onChildClick(child: MenuItem, event: Event): void {
+    if (child.action === 'open-copilot') {
+      event.preventDefault();
+      this.rightBarService.openFeature('copilot');
+      return;
+    }
+
     if (child.action === 'manage-members') {
       event.preventDefault();
       const currentProjectId = this.taskStore.currentProjectId();
-      console.log('[Collaboration] currentProjectId:', currentProjectId);
       if (!currentProjectId) {
-        alert('Vui lòng chọn một dự án trước khi quản lý thành viên.');
+        this.showNotice('Vui lòng chọn một dự án trước khi quản lý thành viên.');
         return;
       }
-      
-      const canInvite = this.permissionService.can('member.invite');
-      console.log('[Collaboration] can(member.invite)?', canInvite);
-      if (!canInvite) {
-        alert('Bạn không có quyền quản lý thành viên trên dự án này.');
+
+      if (!this.permissionService.can('member.invite')) {
+        this.showNotice('Bạn không có quyền quản lý thành viên trên dự án này.');
         return;
       }
-      console.log('[Collaboration] Opening dialog...');
+
       this.dialog.open(MemberManagementModalComponent, {
         width: '600px',
         panelClass: 'custom-dialog-container',
-        autoFocus: false
+        autoFocus: false,
       });
     }
+  }
+
+  private showNotice(message: string): void {
+    this.noticeMessage.set(message);
+    if (this.noticeTimer) {
+      clearTimeout(this.noticeTimer);
+    }
+    this.noticeTimer = setTimeout(() => this.noticeMessage.set(null), 4000);
   }
 }

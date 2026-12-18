@@ -14,14 +14,14 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrls: ['./sidebar.scss'],
   standalone: true,
   imports: [
-    CommonModule, 
+    CommonModule,
     RouterLink,
     RouterLinkActive,
     CollaborationComponent,
     ImageStorageBtnComponent,
     ProjectSwitcherComponent,
     MatIconModule,
-    TranslatePipe
+    TranslatePipe,
   ],
 })
 export class SidebarComponent {
@@ -34,21 +34,20 @@ export class SidebarComponent {
   }
 
   @Output() toggleSidebar = new EventEmitter<boolean>();
-  
+
   @ViewChild(ProjectSwitcherComponent) projectSwitcher?: ProjectSwitcherComponent;
 
-  menuItems: MenuItem[] = BITRIX_SIDEBAR_MENU;
-  expandedMenuIds = new Set<string>();
+  readonly menuItems: MenuItem[] = BITRIX_SIDEBAR_MENU;
+  expandedMenuIds = new Set<string>(['collaboration']);
   isCollapsed = true;
   isHoverExpanded = false;
-  isOtherItemsHidden = true;
 
   @HostBinding('style.width')
   get hostWidth(): string {
     return this.isCollapsed ? '68px' : '260px';
   }
 
-  onToggleCollapse() {
+  onToggleCollapse(): void {
     this.isCollapsed = !this.isCollapsed;
     if (!this.isCollapsed) {
       this.isHoverExpanded = false;
@@ -58,13 +57,13 @@ export class SidebarComponent {
     this.toggleSidebar.emit(this.isCollapsed);
   }
 
-  onMouseEnter() {
+  onMouseEnter(): void {
     if (this.isCollapsed) {
       this.isHoverExpanded = true;
     }
   }
 
-  onMouseLeave() {
+  onMouseLeave(): void {
     this.projectSwitcher?.closeDropdown();
     if (this.isCollapsed) {
       this.isHoverExpanded = false;
@@ -75,7 +74,7 @@ export class SidebarComponent {
     return !this.isCollapsed || this.isHoverExpanded;
   }
 
-  toggleSubMenu(item: MenuItem, event: Event) {
+  toggleSubMenu(item: MenuItem, event: Event): void {
     if (item.children && item.children.length > 0) {
       event.preventDefault();
       event.stopPropagation();
@@ -91,22 +90,13 @@ export class SidebarComponent {
     return this.expandedMenuIds.has(itemId);
   }
 
-  onToggle() {
+  onToggle(): void {
     this.toggleSidebar.emit(this.isCollapsed);
   }
 
-  onMenuClick(item: MenuItem, event: Event) {
-    if (item.id === 'show-all') {
-      event.preventDefault();
-      this.isOtherItemsHidden = !this.isOtherItemsHidden;
-      return;
-    }
-    if (item.children && !item.isComingSoon) {
+  onMenuClick(item: MenuItem, event: Event): void {
+    if (item.children) {
       this.toggleSubMenu(item, event);
     }
-  }
-
-  isHidden(item: MenuItem): boolean {
-    return this.isOtherItemsHidden && item.id !== 'tasks-projects' && item.id !== 'collaboration' && item.id !== 'show-all' && item.id !== 'settings';
   }
 }
