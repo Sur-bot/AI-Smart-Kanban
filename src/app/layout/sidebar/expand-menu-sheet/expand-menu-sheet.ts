@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatBottomSheetRef } from '@angular/material/bottom-sheet';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BITRIX_SIDEBAR_MENU, MenuItem } from '@core/config/menu.config';
 import { ProjectSwitcherComponent } from '@layout/sidebar/project-switcher/project-switcher';
@@ -16,7 +16,6 @@ import { CollaborationComponent } from '@layout/sidebar/collaboration/collaborat
   imports: [
     CommonModule,
     MatIconModule,
-    RouterLink,
     TranslatePipe,
     ProjectSwitcherComponent,
     CollaborationComponent,
