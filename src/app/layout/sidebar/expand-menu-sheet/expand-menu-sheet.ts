@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BITRIX_SIDEBAR_MENU, MenuItem } from '@core/config/menu.config';
 import { ProjectSwitcherComponent } from '@layout/sidebar/project-switcher/project-switcher';
 import { CollaborationComponent } from '@layout/sidebar/collaboration/collaboration';
@@ -16,42 +17,42 @@ import { CollaborationComponent } from '@layout/sidebar/collaboration/collaborat
     CommonModule,
     MatIconModule,
     RouterLink,
+    TranslatePipe,
     ProjectSwitcherComponent,
-    CollaborationComponent
-  ]
+    CollaborationComponent,
+  ],
 })
 export class ExpandMenuSheetComponent {
-  private bottomSheetRef = inject(MatBottomSheetRef<ExpandMenuSheetComponent>);
-  private router = inject(Router);
-  
-  menuItems: MenuItem[] = BITRIX_SIDEBAR_MENU.filter(item => 
-    item.id === 'collaboration' || item.id === 'settings'
+  private readonly bottomSheetRef = inject(MatBottomSheetRef<ExpandMenuSheetComponent>);
+  private readonly router = inject(Router);
+
+  readonly menuItems: MenuItem[] = BITRIX_SIDEBAR_MENU.filter(
+    (item) => item.id === 'collaboration'
   );
 
-  expandedMenuIds = new Set<string>();
+  expandedMenuIds = new Set<string>(['collaboration']);
 
-  // Touch drag variables
   private startY = 0;
   private currentY = 0;
 
-  onTouchStart(event: TouchEvent) {
+  onTouchStart(event: TouchEvent): void {
     this.startY = event.touches[0].clientY;
   }
 
-  onTouchMove(event: TouchEvent) {
+  onTouchMove(event: TouchEvent): void {
     this.currentY = event.touches[0].clientY;
   }
 
-  onTouchEnd() {
+  onTouchEnd(): void {
     const deltaY = this.currentY - this.startY;
-    if (deltaY > 50) { // Vuốt xuống hơn 50px thì đóng
+    if (deltaY > 50) {
       this.close();
     }
     this.startY = 0;
     this.currentY = 0;
   }
 
-  toggleSubMenu(item: MenuItem, event: Event) {
+  toggleSubMenu(item: MenuItem, event: Event): void {
     if (item.children && item.children.length > 0) {
       event.preventDefault();
       event.stopPropagation();
@@ -67,23 +68,23 @@ export class ExpandMenuSheetComponent {
     return this.expandedMenuIds.has(itemId);
   }
 
-  onMenuClick(item: MenuItem, event: Event) {
+  onMenuClick(item: MenuItem, event: Event): void {
     if (item.children) {
       this.toggleSubMenu(item, event);
     } else {
       if (!item.route) {
-        event.preventDefault(); // Prevent href="/" reload for items with no route
+        event.preventDefault();
       }
       this.close();
     }
   }
 
-  navigateToStorage() {
+  navigateToStorage(): void {
     this.close();
     this.router.navigate(['/image-storage']);
   }
 
-  close(event?: MouseEvent) {
+  close(event?: MouseEvent): void {
     if (event) {
       event.preventDefault();
     }
