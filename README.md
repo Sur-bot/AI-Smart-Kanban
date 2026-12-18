@@ -37,12 +37,9 @@ AI Smart Kanban follows a decoupled polyrepo architecture separating client pres
 - **Project & Role-Based Collaboration:** Create workspaces, generate shareable project invitation links, and enforce granular member role permissions synchronized with the backend.
 - **Rich Task Details:** Jira-inspired task detail modal featuring inline rich-content editing, file attachment menus, status transitions, and contextual metadata.
 
-### Integrated AI Copilot
-- **Contextual Assistant:** Built-in right-sidebar AI Copilot designed to assist with task breakdown, workspace queries, and smart workflow actions.
-- **Resilient Client UX:** Features sanitized Markdown rendering, client-side request locking to prevent duplicate submissions, and graceful permission/error toast feedback.
-
-### Collaboration Suite & Right-Bar Ecosystem
-- **Unified Productivity Dock:** Quick-access right navigation bar housing **AI Copilot**, **Direct Chat**, **Task Chat**, **Channels**, **Notifications**, and **Workspace Settings**.
+### Integrated AI Copilot & Focused Productivity Dock
+- **Contextual Assistant:** Built-in right-sidebar **AI Copilot** (also accessible from the Collaboration sidebar menu) designed to assist with task breakdown, workspace queries, and human-in-the-loop workflow actions.
+- **Resilient Client UX:** Features sanitized Markdown rendering, daily quota tracking, client-side request locking to prevent duplicate submissions, and graceful permission/error feedback.
 
 ### Cloud Image Storage Center
 - **Optimized Media Handling:** Dedicated image storage module supporting batch uploads, progressive image loading via Low-Quality Image Placeholders (LQIP), adjacent image navigation, and multi-select bulk deletion.
@@ -103,7 +100,7 @@ ai-smart-kanban/
 │       │   ├── image-storage/    # Cloud media grid, upload zone, detail modal & quota UI
 │       │   ├── kanban/           # Projects, Kanban board, Data table, Batch & Task modals
 │       │   ├── landing-page/     # Public product showcase & navigation
-│       │   └── right-bar-features/# AI Copilot, Chat, Channels, Notifications & Settings
+│       │   └── right-bar-features/# AI Copilot panel & assistant subcomponents
 │       ├── layout/               # Main shell: Header, Sidebar, Right-bar & Footer
 │       └── shared/               # Reusable UI components (e.g., 404 Not Found) & models
 ├── angular.json                  # Angular CLI build, serve & test architect configuration
@@ -149,6 +146,7 @@ ai-smart-kanban/
 | `npm start` | Launch the local Angular development server at `http://localhost:4200` |
 | `npm run build` | Build optimized production artifacts into the `dist/` directory |
 | `npm run watch` | Build continuously in `development` mode on file changes |
+| `npm run verify:health` | Run local security checks (staged sensitive files & secrets) and TypeScript compilation checks |
 | `npm test` | Execute unit tests via **Vitest** |
 | `npm run test:e2e` | Run headless End-to-End tests with **Playwright** |
 | `npm run test:e2e:ui` | Open interactive Playwright UI mode for test debugging |
