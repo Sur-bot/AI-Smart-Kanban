@@ -37,7 +37,7 @@ if (installHookOnly) {
 const forbiddenFilePatterns = [
   /^src\/environments\/.*\.ts$/i,
   /^\.env/i,
-  /^docs\/audit-report\.md$/i,
+  /^docs\//i,
   /^docker-compose.*\.yml$/i,
 ];
 
