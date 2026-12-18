@@ -71,7 +71,7 @@ test.describe('Kanban — Board', () => {
   });
 
   // ────────────────────────────────────────────────────────────────────────────
-  test('TC-KANBAN-005: Kéo thả task sang cột khác', async ({ page }) => {
+  test('TC-KANBAN-005: Kéo thả task sang cột khác bằng Angular CDK pointer drag', async ({ page }) => {
     const deadlineTab = page.getByRole('button', { name: 'Hạn chót', exact: true });
     await deadlineTab.click();
 
@@ -79,13 +79,14 @@ test.describe('Kanban — Board', () => {
     await kanbanPage.createTask({ title: taskToDrag });
 
     const columnCount = await kanbanPage.columns.count();
-    if (columnCount < 2) {
-      test.skip(true, 'Cần ít nhất 2 cột để test kéo thả');
-      return;
-    }
+    expect(columnCount).toBeGreaterThanOrEqual(2);
 
-    await kanbanPage.dragTaskToColumn(taskToDrag, 1);
-    await expect(kanbanPage.getTaskCard(taskToDrag)).toBeVisible();
+    // Chọn cột đích khác cột chứa task hiện tại (cột index 1 là "Hôm nay", index 2 là "Tuần này")
+    const targetColIndex = columnCount > 2 ? 2 : 1;
+    await kanbanPage.dragTaskToColumn(taskToDrag, targetColIndex);
+
+    const targetColumn = kanbanPage.columns.nth(targetColIndex);
+    await expect(targetColumn.getByText(taskToDrag, { exact: false })).toBeVisible({ timeout: 8_000 });
   });
 
   // ────────────────────────────────────────────────────────────────────────────
