@@ -11,7 +11,7 @@ import { InviteComponent } from './actions-button/invite/invite';
 import { UserTimeWidgetComponent } from './user-time-widget/user-time-widget';
 import { UserProfileDropdownComponent } from './user-profile-dropdown/user-profile-dropdown';
 import { UserProfileDrawerModalComponent } from './user-profile-drawer-modal/user-profile-drawer-modal';
-import { RouterModule } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
@@ -20,6 +20,7 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrls: ['./header.scss'],
   imports: [
     CommonModule,
+    RouterLink,
     MatIconModule,
     MatBottomSheetModule,
     TranslatePipe,

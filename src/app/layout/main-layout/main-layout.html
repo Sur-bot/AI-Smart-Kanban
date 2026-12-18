@@ -1,22 +1,23 @@
-<div class="main-layout" [style.--bg-image]="'url(' + (themeService.currentTheme$ | async) + ')'">
-  <div class="layout-body" [class.sidebar-open]="!sidebarCollapsed" [class.sidebar-closed]="sidebarCollapsed">
-    <app-sidebar 
-      [isOpen]="!sidebarCollapsed" 
+<section class="main-layout" [style.--bg-image]="'url(' + (themeService.currentTheme$ | async) + ')'" aria-label="Không gian làm việc chính">
+  <section class="layout-body" [class.sidebar-open]="!sidebarCollapsed" [class.sidebar-closed]="sidebarCollapsed">
+    <app-sidebar
+      [isOpen]="!sidebarCollapsed"
       (toggleSidebar)="toggleSidebar($event)">
     </app-sidebar>
-    <div class="content-wrapper">
+
+    <section class="content-wrapper">
       <app-header (toggleSidebar)="toggleSidebar()"></app-header>
-      <div class="flex flex-1 min-h-0 overflow-hidden">
-        <div class="flex flex-col flex-1 min-w-0 overflow-hidden">
-          <div class="content-area">
+      <section class="flex flex-1 min-h-0 overflow-hidden">
+        <section class="flex flex-col flex-1 min-w-0 overflow-hidden">
+          <section class="content-area">
             <router-outlet></router-outlet>
-          </div>
+          </section>
           <app-footer></app-footer>
-        </div>
+        </section>
         <app-right-bar (openFeature)="onRightBarFeatureClick($event)"></app-right-bar>
-      </div>
-    </div>
-  </div>
+      </section>
+    </section>
+  </section>
 
   @if (activeRightBarFeature()) {
     <app-right-bar-popup
@@ -25,4 +26,4 @@
       (selectFeature)="onRightBarFeatureClick($event)">
     </app-right-bar-popup>
   }
-</div>
+</section>

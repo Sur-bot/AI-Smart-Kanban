@@ -854,5 +854,8 @@
   "LANDING_SCROLL_TOP": {
     "ARIA_LABEL": "Cuộn lên đầu trang",
     "TOOLTIP": "Lên đầu trang"
+  },
+  "FOOTER": {
+    "THEME": "Chủ đề"
   }
 }

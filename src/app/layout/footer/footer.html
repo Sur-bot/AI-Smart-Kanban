@@ -1,17 +1,20 @@
 <footer class="footer">
-  <!-- Bên trái -->
-  <div class="footer-left">
-    <div class="flex items-center sm:mr-4 gap-2">
-      <a class="footer-brand">Digit24<sup class="text-[8px]">&reg;</sup></a>
+  <section class="footer-left" aria-label="Thương hiệu và ngôn ngữ">
+    <section class="flex items-center sm:mr-4 gap-2">
+      <span class="footer-brand">Digit24<sup class="text-[8px]">&reg;</sup></span>
       <app-lang-popup></app-lang-popup>
-    </div>
-  </div>
+    </section>
+  </section>
 
-  <!-- Bên phải -->
-  <div class="footer-right">
+  <nav class="footer-right" aria-label="Tiện ích chân trang">
     <span class="footer-text">&copy; 2026 Digit24</span>
-    <a class="footer-link">Yêu cầu triển khai</a>
-    <a (click)="openThemeModal($event)" class="footer-link">Chủ đề</a>
-    <a class="footer-link">In</a>
-  </div>
+    <button
+      type="button"
+      (click)="openThemeModal($event)"
+      class="footer-link bg-transparent border-0 p-0 cursor-pointer"
+      [title]="'FOOTER.THEME' | translate"
+      [attr.aria-label]="'FOOTER.THEME' | translate">
+      {{ 'FOOTER.THEME' | translate }}
+    </button>
+  </nav>
 </footer>

@@ -1,108 +1,93 @@
-<div class="header-wrapper">
-  <div class="header-container">
+<header class="header-wrapper">
+  <section class="header-container" aria-label="Thanh công cụ đầu trang">
 
-    <!-- ===== LEFT: Sub Navigation ===== -->
-    <div class="header-left">
-      <!-- Mobile Toggle Sidebar -->
-      <button type="button" class="header-icon-btn mobile-menu-btn shrink-0" 
-              (click)="onMobileMenuClick()" title="Menu">
-        <mat-icon fontSet="material-icons-outlined" class="!text-[20px] !w-5 !h-5">menu</mat-icon>
+    <section class="header-left" aria-label="Điều hướng trang">
+      <button
+        type="button"
+        class="header-icon-btn mobile-menu-btn shrink-0"
+        (click)="onMobileMenuClick()"
+        title="Menu"
+        aria-label="Mở menu điều hướng">
+        <mat-icon fontSet="material-icons-outlined" class="!text-[20px] !w-5 !h-5" aria-hidden="true">menu</mat-icon>
       </button>
 
       <app-sub-nav class="block flex-1 min-w-0"></app-sub-nav>
-    </div>
+    </section>
 
-    <!-- ===== RIGHT: Actions & Widgets ===== -->
-    <div class="header-right">
-
-      <!-- Search -->
-      <div class="search-wrapper flex items-center">
+    <section class="header-right" aria-label="Hành động và tài khoản">
+      <search class="search-wrapper flex items-center">
         <app-expandable-search></app-expandable-search>
-      </div>
+      </search>
 
-      <!-- Logo Digit24 SVG -->
-      <a routerLink="/app" class="hidden xl:flex items-center leading-none select-none shrink-0" title="Digit24">
-        <svg width="86" height="24" viewBox="0 0 86 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Digit24">
-          <text
-            x="0"
-            y="18"
-            font-family="Montserrat, system-ui, -apple-system, sans-serif"
-            font-size="20"
-            font-weight="700"
-            fill="#ffffff"
-          >
+      <a
+        routerLink="/kanban"
+        class="hidden xl:flex items-center leading-none select-none shrink-0"
+        title="Digit24"
+        aria-label="Digit24 - Không gian làm việc">
+        <svg width="86" height="24" viewBox="0 0 86 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <text x="0" y="18" font-family="Montserrat, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#ffffff">
             Digit
           </text>
-          <text
-            x="54"
-            y="18"
-            font-family="Montserrat, system-ui, -apple-system, sans-serif"
-            font-size="20"
-            font-weight="700"
-            fill="#3FC0F0"
-          >
+          <text x="54" y="18" font-family="Montserrat, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#3FC0F0">
             24
           </text>
         </svg>
       </a>
 
-      <!-- Settings Popup -->
-      <div class="setting-wrapper hidden sm:flex">
-        <button id="header-settings-btn" class="header-icon-btn" (click)="togglePopup()" [title]="'HEADER.SETTINGS' | translate"
-          [class.bg-white/10]="isPopupOpen" [class.text-white]="isPopupOpen">
-          <mat-icon fontSet="material-icons-outlined" class="!text-[20px] !w-5 !h-5">tune</mat-icon>
+      <section class="setting-wrapper hidden sm:flex" aria-label="Cài đặt hiển thị">
+        <button
+          id="header-settings-btn"
+          type="button"
+          class="header-icon-btn"
+          (click)="togglePopup()"
+          [title]="'HEADER.SETTINGS' | translate"
+          [attr.aria-label]="'HEADER.SETTINGS' | translate"
+          [attr.aria-expanded]="isPopupOpen"
+          [class.bg-white/10]="isPopupOpen"
+          [class.text-white]="isPopupOpen">
+          <mat-icon fontSet="material-icons-outlined" class="!text-[20px] !w-5 !h-5" aria-hidden="true">tune</mat-icon>
         </button>
 
         <app-setting-slider [isOpen]="isPopupOpen" (close)="activePopup = null"></app-setting-slider>
-      </div>
+      </section>
 
-      <!-- Action Buttons Group -->
-      <div class="hidden sm:flex items-center gap-1.5">
-
-        <!-- Invite / Mời -->
-        <div class="invite-wrapper">
-          <button id="header-invite-btn" class="header-action-btn accent" (click)="toggleInvite()" [title]="'HEADER.INVITE' | translate">
-            <mat-icon fontSet="material-icons-outlined" class="!text-[15px] !w-[15px] !h-[15px] xl:mr-1 shrink-0">person_add</mat-icon>
+      <section class="hidden sm:flex items-center gap-1.5" aria-label="Mời thành viên">
+        <section class="invite-wrapper">
+          <button
+            id="header-invite-btn"
+            type="button"
+            class="header-action-btn accent"
+            (click)="toggleInvite()"
+            [title]="'HEADER.INVITE' | translate"
+            [attr.aria-label]="'HEADER.INVITE' | translate"
+            [attr.aria-expanded]="isInviteOpen">
+            <mat-icon fontSet="material-icons-outlined" class="!text-[15px] !w-[15px] !h-[15px] xl:mr-1 shrink-0" aria-hidden="true">person_add</mat-icon>
             <span class="hidden xl:inline">{{ 'HEADER.INVITE' | translate }}</span>
           </button>
 
           <app-invite-dropdown [isOpen]="isInviteOpen" (close)="activePopup = null"></app-invite-dropdown>
-        </div>
+        </section>
+      </section>
 
-        <!-- Buy Now / Mua ngay -->
-        <button id="header-buy-btn" class="header-action-btn primary" [title]="'HEADER.UPGRADE' | translate">
-          <mat-icon fontSet="material-icons-outlined" class="!text-[15px] !w-[15px] !h-[15px] xl:mr-1 shrink-0">bolt</mat-icon>
-          <span class="hidden xl:inline">{{ 'HEADER.UPGRADE' | translate }}</span>
-        </button>
-
-        <!-- Help / Trợ giúp -->
-        <button id="header-help-btn" class="header-action-btn ghost" [title]="'HEADER.HELP_TITLE' | translate">
-          <mat-icon fontSet="material-icons-outlined" class="!text-[15px] !w-[15px] !h-[15px] xl:mr-1 shrink-0">help_outline</mat-icon>
-          <span class="hidden xl:inline">{{ 'HEADER.HELP' | translate }}</span>
-        </button>
-      </div>
-
-      <!-- User Profile & Time Widget -->
-      <div class="user-profile-wrapper relative flex items-center">
+      <section class="user-profile-wrapper relative flex items-center" aria-label="Tài khoản người dùng">
         <app-user-time-widget
           id="header-user-widget-btn"
           [isOpen]="isProfileOpen"
-          (click)="toggleProfile()"
-        ></app-user-time-widget>
+          (click)="toggleProfile()">
+        </app-user-time-widget>
 
         <app-user-profile-dropdown
           [isOpen]="isProfileOpen"
           (close)="activePopup = null"
-          (profileClick)="openProfileDrawer()"
-        ></app-user-profile-dropdown>
-      </div>
+          (profileClick)="openProfileDrawer()">
+        </app-user-profile-dropdown>
+      </section>
+    </section>
 
-    </div>
-  </div>
-</div>
+  </section>
+</header>
 
-<!-- User Profile Drawer Modal -->
 <app-user-profile-drawer-modal
   [isOpen]="isProfileDrawerOpen"
-  (close)="isProfileDrawerOpen = false"
-></app-user-profile-drawer-modal>
+  (close)="isProfileDrawerOpen = false">
+</app-user-profile-drawer-modal>
